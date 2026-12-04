@@ -103,47 +103,12 @@
         "type": "indirect"
       }
     },
-    "nixpkgs_4": {
-      "locked": {
-        "lastModified": 1775036866,
-        "narHash": "sha256-ZojAnPuCdy657PbTq5V0Y+AHKhZAIwSIT2cb8UgAz/U=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "6201e203d09599479a3b3450ed24fa81537ebc4e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "quartus": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_4"
-      },
-      "locked": {
-        "lastModified": 1793661243,
-        "narHash": "sha256-3gSxas7buPRRmNYr54/vPwcYMLeg0HRA0a4P0QP29A8=",
-        "owner": "jangawronski",
-        "repo": "quartus-prime-pro-flake",
-        "rev": "1301cc96d2345419ad83d0416cd4ee2876ce4751",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jangawronski",
-        "repo": "quartus-prime-pro-flake",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "agenix": "agenix",
         "home-manager": "home-manager",
         "myFitnessApp": "myFitnessApp",
         "nixpkgs": "nixpkgs_3",
-        "quartus": "quartus",
         "zen-browser": "zen-browser"
       }
     },

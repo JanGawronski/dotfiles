@@ -14,13 +14,11 @@
     };
 
     agenix.url = "github:ryantm/agenix";
-    
-    quartus.url = "github:jangawronski/quartus-prime-pro-flake";
 
     myFitnessApp.url = "github:jangawronski/myFitnessApp";
   };
   
-  outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, agenix, quartus, myFitnessApp, ... }: { 
+  outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, agenix, myFitnessApp, ... }: { 
     nixosConfigurations = nixpkgs.lib.foldl' (configs: hostname:
       configs // {
         "${hostname}" = nixpkgs.lib.nixosSystem {
@@ -32,7 +30,6 @@
                 agenix.packages.x86_64-linux.default
                 myFitnessApp.packages.x86_64-linux.default
               ]; }
-            quartus.nixosModules.default
 	          home-manager.nixosModules.home-manager {
 		          home-manager = {
 			          useGlobalPkgs = true;
