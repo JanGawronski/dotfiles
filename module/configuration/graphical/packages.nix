@@ -19,5 +19,6 @@
     foliate
     nitrokey-app2
     trezor-suite
+    element-desktop
   ];
 }

@@ -57,5 +57,7 @@
     man-pages-posix
     pynitrokey
     trezorctl
+    iamb
+    matrix-commander-rs
   ];
 }
