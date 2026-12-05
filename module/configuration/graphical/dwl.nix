@@ -38,6 +38,7 @@ in
         ./dwl/behavior.patch
         ./dwl/pertag.patch
         touchInputPatch
+        ./dwl/swallow-0.9.patch
       ];
       postPatch = (old.postPatch or "") + "\n" + ''
         cp ${./dwl/chords.h} chords.h

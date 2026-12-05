@@ -11,12 +11,17 @@ static const float bordercolor[] = COLOR(0x444444ff);
 static const float focuscolor[] = COLOR(0x005577ff);
 static const float urgentcolor[] = COLOR(0xff0000ff);
 static const float fullscreen_bg[] = { 0.0f, 0.0f, 0.0f, 1.0f };
+static int enableautoswallow = 1;
+static const float swallowborder = 1.0f;
 
 #define TAGCOUNT 9
 static int log_level = WLR_ERROR;
 
 static const Rule rules[] = {
-	{ "Gimp_EXAMPLE", NULL, 0, 1, -1 },
+	{ "Alacritty", NULL, 0, 0, 1, 1, -1 },
+	{ "mpv", NULL, 0, 0, 0, 0, -1 },
+	{ "ffplay", NULL, 0, 0, 0, 0, -1 },
+	{ "Gimp_EXAMPLE", NULL, 0, 1, 0, 1, -1 },
 };
 
 static const Layout layouts[] = {
@@ -86,6 +91,8 @@ static const Key keys[] = {
 	{ MODKEY, XKB_KEY_grave, spawn, {.v = termcmd} },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_Return, spawn, {.v = termcmd} },
 	{ MODKEY, XKB_KEY_e, spawn, SHCMD("emacs") },
+	{ MODKEY, XKB_KEY_a, toggleswallow, {0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_A, toggleautoswallow, {0} },
 	{ MODKEY, XKB_KEY_b, spawn, SHCMD("systemctl --user kill --signal=SIGUSR1 waybar.service") },
 	{ MODKEY, XKB_KEY_w, focusmon, {.i = WLR_DIRECTION_RIGHT} },
 	{ MODKEY, XKB_KEY_x, spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle") },
