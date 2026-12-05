@@ -1,0 +1,124 @@
+diff --git a/dwl.c b/dwl.c
+--- a/dwl.c
++++ b/dwl.c
+@@ -203,6 +203,13 @@ typedef struct {
+ 	void (*arrange)(Monitor *);
+ } Layout;
+ 
++typedef struct {
++	const Layout *lt[2];
++	unsigned int sellt;
++	float mfact;
++	int nmaster;
++} TagState;
++
+ struct Monitor {
+ 	struct wl_list link;
+ 	struct wlr_output *wlr_output;
+@@ -477,6 +484,41 @@ static struct wl_listener cursor_axis = {.notify = axisnotify};
+ 
+ #include "config.h"
+ 
++static TagState tagstates[TAGCOUNT];
++static int tagstates_initialized;
++
++static unsigned int
++tagstateindex(uint32_t tag)
++{
++	unsigned int i = 0;
++	while (tag > 1) {
++		tag >>= 1;
++		i++;
++	}
++	return i;
++}
++
++static void
++loadtagstate(Monitor *m, uint32_t tag)
++{
++	TagState *state = &tagstates[tagstateindex(tag)];
++	memcpy(m->lt, state->lt, sizeof(m->lt));
++	m->sellt = state->sellt;
++	m->mfact = state->mfact;
++	m->nmaster = state->nmaster;
++	strncpy(m->ltsymbol, m->lt[m->sellt]->symbol, LENGTH(m->ltsymbol));
++}
++
++static void
++storetagstate(Monitor *m)
++{
++	TagState *state = &tagstates[tagstateindex(m->tagset[m->seltags])];
++	memcpy(state->lt, m->lt, sizeof(m->lt));
++	state->sellt = m->sellt;
++	state->mfact = m->mfact;
++	state->nmaster = m->nmaster;
++}
++
+ /* function implementations */
+ void
+ arrange(Monitor *m)
+@@ -1165,6 +1201,16 @@ createmon(struct wl_listener *listener, void *data)
+ 	}
+ 
+ 	m->tagset[0] = m->tagset[1] = firstfreetag(NULL, initialtag);
++	if (!tagstates_initialized) {
++		for (i = 0; i < TAGCOUNT; i++) {
++			tagstates[i].lt[0] = m->lt[0];
++			tagstates[i].lt[1] = m->lt[1];
++			tagstates[i].mfact = m->mfact;
++			tagstates[i].nmaster = m->nmaster;
++		}
++		tagstates_initialized = 1;
++	}
++	loadtagstate(m, m->tagset[m->seltags]);
+ 
+ 	/* The mode is a tuple of (width, height, refresh rate), and each
+ 	 * monitor supports only a specific set of modes. We just pick the
+@@ -1685,4 +1733,5 @@ incnmaster(const Arg *arg)
+ 		return;
+ 	selmon->nmaster = MAX(selmon->nmaster + arg->i, 0);
++	storetagstate(selmon);
+ 	arrange(selmon);
+ }
+@@ -2450,5 +2501,7 @@ setoutputpower(Monitor *m, int mode)
+ 	m->gamma_lut_changed = 1;
+ 	if (mode && workspaceon(m->tagset[m->seltags], m))
+ 		m->tagset[0] = m->tagset[1] = firstfreetag(m, 0);
++	if (mode)
++		loadtagstate(m, m->tagset[m->seltags]);
+ 	return 1;
+ }
+@@ -2538,5 +2587,6 @@ setlayout(const Arg *arg)
+ 		selmon->lt[selmon->sellt] = (Layout *)arg->v;
+ 	strncpy(selmon->ltsymbol, selmon->lt[selmon->sellt]->symbol, LENGTH(selmon->ltsymbol));
++	storetagstate(selmon);
+ 	arrange(selmon);
+ 	printstatus();
+ }
+@@ -2552,4 +2602,5 @@ setmfact(const Arg *arg)
+ 		return;
+ 	selmon->mfact = f;
++	storetagstate(selmon);
+ 	arrange(selmon);
+ }
+@@ -3100,6 +3154,8 @@ updatemons(struct wl_listener *listener, void *data)
+ 		if (m->wlr_output->enabled
+ 				&& !wlr_output_layout_get(output_layout, m->wlr_output)) {
+-			if (workspaceon(m->tagset[m->seltags], m))
++			if (workspaceon(m->tagset[m->seltags], m)) {
+ 				m->tagset[0] = m->tagset[1] = firstfreetag(m, 0);
++				loadtagstate(m, m->tagset[m->seltags]);
++			}
+ 			wlr_output_layout_add_auto(output_layout, m->wlr_output);
+ 		}
+@@ -3315,7 +3371,10 @@ view(const Arg *arg)
+ 	previous = current->tagset[current->seltags];
+ 	other = workspaceon(target, current);
+ 	switchworkspacetags(current->tagset, &current->seltags,
+ 			other ? other->tagset : NULL, other ? &other->seltags : NULL, target);
++	loadtagstate(current, target);
++	if (other)
++		loadtagstate(other, previous);
+ 	wl_list_for_each(c, &clients, link) {
+ 		if (other && c->tags == previous && c->mon != other)
+ 			setmon(c, other, c->tags);

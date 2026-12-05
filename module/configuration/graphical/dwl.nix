@@ -36,6 +36,7 @@ in
         unclutterPatch
         ./dwl/workspaces.patch
         ./dwl/behavior.patch
+        ./dwl/pertag.patch
         touchInputPatch
       ];
       postPatch = (old.postPatch or "") + "\n" + ''
