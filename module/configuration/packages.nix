@@ -59,5 +59,6 @@
     trezorctl
     iamb
     matrix-commander-rs
+    nvtop
   ];
 }
