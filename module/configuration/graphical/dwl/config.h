@@ -21,6 +21,8 @@ static const Rule rules[] = {
 	{ "Alacritty", NULL, 0, 0, 1, 1, -1 },
 	{ "mpv", NULL, 0, 0, 0, 0, -1 },
 	{ "ffplay", NULL, 0, 0, 0, 0, -1 },
+	{ "imv", NULL, 0, 0, 0, 0, -1 },
+	{ "Pinta", NULL, 0, 0, 0, 0, -1 },
 	{ "Gimp_EXAMPLE", NULL, 0, 1, 0, 1, -1 },
 };
 
