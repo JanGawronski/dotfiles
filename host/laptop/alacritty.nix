@@ -1,3 +1,1 @@
-{
-  programs.alacritty.settings.font.size = 18.0;
-}
+{ programs.alacritty.settings.font.size = 18.0; }

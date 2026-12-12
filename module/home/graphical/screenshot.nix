@@ -1,8 +1,12 @@
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   screenshot = pkgs.writeShellApplication {
     name = "dwl-screenshot";
-    runtimeInputs = [ pkgs.coreutils pkgs.grim pkgs.slurp pkgs.wl-clipboard ];
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.grim
+      pkgs.slurp
+      pkgs.wl-clipboard
+    ];
     text = ''
       case "''${1:-}" in
         region)

@@ -1,3 +1,1 @@
-{
-  programs.waybar.settings.mainBar.output = "DP-1";
-}
+{ programs.waybar.settings.mainBar.output = "DP-1"; }

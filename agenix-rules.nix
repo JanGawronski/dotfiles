@@ -30,9 +30,13 @@ let
     };
   };
 
-  torSecrets = builtins.concatMap
-    (host: map (mkTorSecret host) [ "files" "ssh" ])
-    (builtins.attrNames hostKeys);
+  torSecrets = builtins.concatMap (
+    host:
+    map (mkTorSecret host) [
+      "files"
+      "ssh"
+    ]
+  ) (builtins.attrNames hostKeys);
   secrets = builtins.listToAttrs ((map mkSecret secretNames) ++ torSecrets);
 in
 secrets

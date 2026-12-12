@@ -1,4 +1,4 @@
-{  
+{
   programs.fuzzel = {
     enable = true;
     package = null;

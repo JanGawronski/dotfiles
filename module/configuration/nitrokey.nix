@@ -1,4 +1,1 @@
-{ pkgs, ... }:
-{
-  services.udev.packages = [ pkgs.nitrokey-udev-rules ];
-}
+{ pkgs, ... }: { services.udev.packages = [ pkgs.nitrokey-udev-rules ]; }

@@ -1,4 +1,11 @@
-{ config, lib, pkgs, inputs, hostname, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  hostname,
+  ...
+}:
 {
   imports = [
     ./../../module/configuration
@@ -9,5 +16,7 @@
     (import ./../../module/configuration/hostname.nix { inherit hostname; })
   ];
 
-  environment.systemPackages = (import ./../../module/configuration/packages.nix { inherit pkgs; }).basePackages ++ (import ./../../module/configuration/graphical/packages.nix { inherit pkgs; }).graphicalPackages;
+  environment.systemPackages =
+    (import ./../../module/configuration/packages.nix { inherit pkgs; }).basePackages
+    ++ (import ./../../module/configuration/graphical/packages.nix { inherit pkgs; }).graphicalPackages;
 }

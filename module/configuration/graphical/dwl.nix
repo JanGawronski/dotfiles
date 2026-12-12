@@ -27,25 +27,30 @@ in
 {
   programs.dwl = {
     enable = true;
-    package = (pkgs.dwl.override {
-      inherit configH;
-      enableXWayland = true;
-    }).overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [
-        ./dwl/chords.patch
-        unclutterPatch
-        ./dwl/workspaces.patch
-        ./dwl/behavior.patch
-        ./dwl/pertag.patch
-        touchInputPatch
-        ./dwl/swallow-0.9.patch
-      ];
-      postPatch = (old.postPatch or "") + "\n" + ''
-        cp ${./dwl/chords.h} chords.h
-        cp ${./dwl/workspaces.h} workspaces.h
-        cp ${./dwl/behavior.h} behavior.h
-      '';
-    });
+    package =
+      (pkgs.dwl.override {
+        inherit configH;
+        enableXWayland = true;
+      }).overrideAttrs
+        (old: {
+          patches = (old.patches or [ ]) ++ [
+            ./dwl/chords.patch
+            unclutterPatch
+            ./dwl/workspaces.patch
+            ./dwl/behavior.patch
+            ./dwl/pertag.patch
+            touchInputPatch
+            ./dwl/swallow-0.9.patch
+          ];
+          postPatch =
+            (old.postPatch or "")
+            + "\n"
+            + ''
+              cp ${./dwl/chords.h} chords.h
+              cp ${./dwl/workspaces.h} workspaces.h
+              cp ${./dwl/behavior.h} behavior.h
+            '';
+        });
   };
 
   xdg.portal = {

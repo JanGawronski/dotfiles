@@ -12,7 +12,13 @@
       position = "top";
       height = 24;
       spacing = 8;
-      modules-right = [ "wireplumber" "battery" "cpu" "memory" "clock" ];
+      modules-right = [
+        "wireplumber"
+        "battery"
+        "cpu"
+        "memory"
+        "clock"
+      ];
       wireplumber = {
         node-type = "Audio/Source";
         format = "Mic unmuted |";

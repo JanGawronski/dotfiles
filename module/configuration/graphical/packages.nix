@@ -1,8 +1,7 @@
-{pkgs, ...}:
-{
+{ pkgs, ... }: {
   graphicalPackages = with pkgs; [
     vmpk
-    (mpv.override { scripts = with pkgs.mpvScripts; [ mpris ];})
+    (mpv.override { scripts = with pkgs.mpvScripts; [ mpris ]; })
     playerctl
     prismlauncher
     cliphist

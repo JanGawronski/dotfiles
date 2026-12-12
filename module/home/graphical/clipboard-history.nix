@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   clipboardHistory = pkgs.writeShellApplication {
     name = "dwl-clipboard-history";
     runtimeInputs = [

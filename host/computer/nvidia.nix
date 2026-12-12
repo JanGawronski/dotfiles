@@ -1,5 +1,9 @@
 {
-  boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
+  boot.kernelModules = [
+    "nvidia"
+    "nvidia_modeset"
+    "nvidia_drm"
+  ];
 
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {

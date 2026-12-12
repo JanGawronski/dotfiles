@@ -2,7 +2,10 @@
 let
   sessionInit = pkgs.writeShellApplication {
     name = "dwl-session-init";
-    runtimeInputs = [ pkgs.systemd pkgs.dbus ];
+    runtimeInputs = [
+      pkgs.systemd
+      pkgs.dbus
+    ];
     text = ''
       exec <&-
       if [[ -z "''${WAYLAND_DISPLAY:-}" ]]; then
@@ -19,7 +22,8 @@ let
       systemctl --user start dwl-session.target
     '';
   };
-in {
+in
+{
   sessionLauncher = pkgs.writeShellApplication {
     name = "start-dwl";
     runtimeInputs = [ pkgs.systemd ];
