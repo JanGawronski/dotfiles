@@ -1,5 +1,6 @@
 {
   age = {
+    identityPaths = [ "/etc/age/key.txt" ];
     secrets = {
       user-password.file = ./../../secrets/userpassword.age;
       root-password.file = ./../../secrets/rootpassword.age;
@@ -11,6 +12,5 @@
         group = "users";
       };
     };
-    identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
   };
 }
