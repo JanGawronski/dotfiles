@@ -14,10 +14,10 @@
     wlr-randr
     wtype
     tor-browser
-    foliate
     nitrokey-app2
     trezor-suite
     element-desktop
     pinta
+    calibre
   ];
 }
