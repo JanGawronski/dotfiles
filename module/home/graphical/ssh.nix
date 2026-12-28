@@ -4,7 +4,7 @@
     enableDefaultConfig = false;
     settings = {
       "server" = {
-        HostName = "192.168.1.70";
+        HostName = "server.jarzab.net.pl";
         User = "user";
         IdentityFile = "/home/user/.ssh/id_ed25519";
         identitiesOnly = true;
