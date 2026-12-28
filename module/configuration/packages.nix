@@ -60,5 +60,6 @@
     iamb
     matrix-commander-rs
     nvtop
+    claude-code
   ];
 }
