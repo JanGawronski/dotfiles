@@ -310,5 +310,8 @@
 (with-eval-after-load 'lsp-mode
   (setq lsp-vhdl-server 'vhdl-ls))
 
+(use-package envrc
+  :hook (after-init . envrc-global-mode))
+
 (provide 'my-dev)
 ;;; my-dev.el ends here

@@ -45,6 +45,7 @@
         company-auctex
         auctex
         multiple-cursors
+        envrc
       ]
     );
   };
