@@ -12,6 +12,7 @@
     ./kernel.nix
     ./keymap.nix
     ./nitrokey.nix
+    ./overlays.nix
     ./pamsshd.nix
     ./rtkit.nix
     ./ssh.nix
