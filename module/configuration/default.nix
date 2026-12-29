@@ -3,6 +3,7 @@
     ./agenix.nix
     ./bootloader.nix
     ./dconf.nix
+    ./direnv.nix
     ./dynamiclinking.nix
     ./experimental.nix
     ./firewall.nix
