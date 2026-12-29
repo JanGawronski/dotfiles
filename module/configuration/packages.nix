@@ -61,5 +61,6 @@
     matrix-commander-rs
     nvtop
     claude-code
+    nvc
   ];
 }
