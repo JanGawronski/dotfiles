@@ -62,5 +62,6 @@
     nvtop
     claude-code
     nvc
+    tio
   ];
 }
